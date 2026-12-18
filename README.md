@@ -4,6 +4,7 @@
 
 **Live Demo:** https://eventforge-kappa.vercel.app · **API Health:** https://eventforge-api-lqcq.onrender.com/api/health · **Code:** https://github.com/abhavijay/EventForge
 
+<!-- refreshed -->
 EventForge is a MERN + Redis/BullMQ webhook infrastructure gateway built with **JavaScript** (Node.js + React). It is built for reliability, observability, and AI-assisted failure debugging. Events are accepted with `202 Accepted`, delivered asynchronously, signed with HMAC-SHA256, retried with jittered backoff, isolated by a circuit breaker, and recovered from a DLQ with AI root-cause diagnosis and one-click replay.
 
 > **Free-tier note:** the live frontend is on Vercel and the backend on Render. Render's free instance sleeps after ~15 minutes of inactivity, so the first request may take 30–50 seconds. The deployed demo runs in `memory / memory / heuristic` mode; add MongoDB, Redis, and Gemini credentials to switch on the full production stack.
