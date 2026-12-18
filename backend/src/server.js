@@ -1,3 +1,4 @@
+// EventForge API entrypoint — JavaScript source, runs directly with Node.js.
 import express from 'express';
 import cors from 'cors';
 import { env } from './config/env.js';
