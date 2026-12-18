@@ -38,7 +38,7 @@ git push -u origin main
 4. Deploy complete hone do (5–10 min). URL copy karo, jaise:
    `https://eventforge-api.onrender.com`
 
-> Dockerfile plain JavaScript par chalata hai: `node:22-alpine` → `npm ci --omit=dev` → `COPY src ./src` → `node src/server.js`, port 5000. Koi TypeScript build step nahi hai.
+> Dockerfile JavaScript par chalata hai: `node:22-alpine` → `npm ci --omit=dev` → `COPY src ./src` → `node src/server.js`, port 5000. Koi build step nahi hai.
 
 ---
 
