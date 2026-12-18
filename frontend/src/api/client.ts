@@ -9,9 +9,12 @@ import {
   WebhookEventRecord,
 } from '../types.ts';
 
-// Local dev: empty string -> Vite proxy forwards /api to localhost:5000.
-// Production: set VITE_API_URL to the deployed backend URL (e.g. Render).
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+// Local dev: Vite proxy forwards /api to localhost:5000.
+// Production: fall back to the deployed Render API even if VITE_API_URL is not set.
+const DEFAULT_PROD_API = 'https://eventforge-api-lqcq.onrender.com';
+const API_BASE = (
+  import.meta.env.VITE_API_URL || (import.meta.env.PROD ? DEFAULT_PROD_API : '')
+).replace(/\/$/, '');
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {

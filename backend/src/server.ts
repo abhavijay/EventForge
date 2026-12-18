@@ -12,7 +12,23 @@ import { generateSigningSecret } from './services/cryptoService.js';
 
 const app = express();
 
-app.use(cors({ origin: env.clientOrigin }));
+// Allow the configured origin, any Vercel preview/production domain, and local dev.
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (
+        !origin ||
+        origin === env.clientOrigin ||
+        origin === 'http://localhost:5173' ||
+        /^https:\/\/([a-z0-9-]+\.)*vercel\.app$/.test(origin)
+      ) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error('Not allowed by CORS'));
+    },
+  })
+);
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', (_req, res) => {

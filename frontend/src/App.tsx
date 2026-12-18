@@ -135,7 +135,8 @@ export default function App() {
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         {apiOffline && (
           <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800">
-            Backend API (`http://localhost:5000`) is unreachable. Start the backend server with{' '}
+            Backend API is unreachable right now. On the live demo the free backend may be waking up —{' '}
+            refresh in a few seconds. Locally, start it with{' '}
             <code className="rounded bg-rose-100 px-1.5 py-0.5 font-mono">npm run dev</code> inside{' '}
             <code className="rounded bg-rose-100 px-1.5 py-0.5 font-mono">backend/</code>.
           </div>
