@@ -4,9 +4,9 @@
   "description": "EventForge - Fault-tolerant webhook delivery engine, circuit breaker, event replay & AI failure doctor",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
+    "dev": "node --watch src/server.js",
+    "build": "node -e \"console.log('Plain JavaScript source - no build step required')\"",
+    "start": "node src/server.js",
     "test": "vitest run"
   },
   "dependencies": {
@@ -19,11 +19,6 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
-    "@types/cors": "^2.8.17",
-    "@types/express": "^5.0.0",
-    "@types/node": "^22.10.5",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.3",
     "vitest": "^2.1.8"
   }
 }
